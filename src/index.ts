@@ -15,6 +15,56 @@ const app = new App({
         }
     });
 
+    app.message('apple juice', async ({ message, say }) => {
+        if (
+            message.subtype === undefined ||
+            message.subtype === 'bot_message' ||
+            message.subtype === 'file_share' ||
+            message.subtype === 'thread_broadcast'
+        ) {
+            await say(`Orange juice is better.`);
+        }
+    });
+
+    app.message('apple juice', async ({ message, say }) => {
+        if (
+            message.subtype === undefined ||
+            message.subtype === 'bot_message' ||
+            message.subtype === 'file_share' ||
+            message.subtype === 'thread_broadcast'
+        ) {
+            await say(`Orange juice is better.`);
+        }
+    });
+
+    app.message('Apple juice', async ({ message, say }) => {
+        if (
+            message.subtype === undefined ||
+            message.subtype === 'bot_message' ||
+            message.subtype === 'file_share' ||
+            message.subtype === 'thread_broadcast'
+        ) {
+            await say(`Orange juice is better.`);
+        }
+    });
+
+    app.message('I like orange juice', async ({ message, say }) => {
+        if (
+            message.subtype === undefined ||
+            message.subtype === 'bot_message' ||
+            message.subtype === 'file_share' ||
+            message.subtype === 'thread_broadcast'
+        ) {
+            await say(`It's the best!`);
+        }
+    });
+
+    app.command('/orangebot-orangefact', async ({ command, ack, respond }) => {
+        await ack();
+
+        await respond(`Oranges originated around 4000 BC in Southeast Asia.`);
+    });
+
     await app.start(process.env.PORT || 3000);
 
     app.logger.info('Your Slack bot is running!');
