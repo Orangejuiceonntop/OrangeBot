@@ -26,17 +26,6 @@ const app = new App({
         }
     });
 
-    app.message('apple juice', async ({ message, say }) => {
-        if (
-            message.subtype === undefined ||
-            message.subtype === 'bot_message' ||
-            message.subtype === 'file_share' ||
-            message.subtype === 'thread_broadcast'
-        ) {
-            await say(`Orange juice is better.`);
-        }
-    });
-
     app.message('Apple juice', async ({ message, say }) => {
         if (
             message.subtype === undefined ||
